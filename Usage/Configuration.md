@@ -18,16 +18,25 @@ These parameters are sorted by subentry name
 
 #### core
 
+Note: Unless otherwise specified parameters that can optionally take more than one option are comma seperated and they probably wont like leading/trailing spaces
+
 - `type` The type of device to read the image from (`usb`,`image`,`video`)
 - `identifier` The identifier for the device to be read from (usb device number for `usb`, file path for `image`, and `video`)
-- `imgDumpPath` The path to save vision images to (should be on removable media that is mounted on a pi because the sd card has limited writes)
-- `imgDumpTime` The number of seconds between saving vision images (note that this can contain decimals up to double precision)
-- `csvLog` The path to log CSV data to (ex: `logs/profile$1.csv`. Also note that `$1` in this will be replaced with the run id and note that if the parent folder does not exist csv logging will be disabled)
-- `interface` The output interface to send data out to (`networktables` or `dummy`)
+- `interface` The output interface(s) to send data out to (`networktables`, `csv`, `imgdump` or `dummy`)
 - `pipeline` The pipeline to use to process the images (`blobdetect`, `dummy`)
 - `preprocessors` The pre processor(s) to apply to the images (`resize`,`crop`. Note that they are applied in order)
 - `maths` The math processor(s) to apply to the output targets (`angleoffset`,`distance`,`group`,`prefferedtarget`. Note that they are applied in order)
 - `modules` - The module path(s) to load on FVTS startup that provide extra functionality
+
+#### imgdump
+
+- `imgDumpPath` The path to save vision images to ex: `images/dump$1/` (Note that `$1` in this will be replaced with the run id. Also note this path should be on removable media that is mounted on a pi because the sd card has limited writes)
+- `imgDumpTime` The number of seconds between saving vision images (note that this can contain decimals up to double precision)
+
+#### csv
+
+- `csvLogPath` The path to log CSV data to (ex: `logs/profile$1.csv`. Also note that `$1` in this will be replaced with the run id)
+- `csvLogTime` The number of seconds between saving CSV logs in seconds (note that this can contain decimals up to double precision)
 
 #### blobdetect 
 
