@@ -23,10 +23,11 @@ These parameters are sorted by subentry name
 - `imgDumpPath` The path to save vision images to (should be on removable media that is mounted on a pi because the sd card has limited writes)
 - `imgDumpTime` The number of seconds between saving vision images (note that this can contain decimals up to double precision)
 - `csvLog` The path to log CSV data to (ex: `logs/profile$1.csv`. Also note that `$1` in this will be replaced with the run id and note that if the parent folder does not exist csv logging will be disabled)
-- `interface` The output interface to send data out to (`networktables` is currently the only option)
-- `pipeline` The pipeline to use to process the images (`blobdetect`,`facedetect`,`dummy`)
+- `interface` The output interface to send data out to (`networktables` or `dummy`)
+- `pipeline` The pipeline to use to process the images (`blobdetect`, `dummy`)
 - `preprocessors` The pre processor(s) to apply to the images (`resize`,`crop`. Note that they are applied in order)
 - `maths` The math processor(s) to apply to the output targets (`angleoffset`,`distance`,`group`,`prefferedtarget`. Note that they are applied in order)
+- `modules` - The module path(s) to load on FVTS startup that provide extra functionality
 
 #### blobdetect 
 
