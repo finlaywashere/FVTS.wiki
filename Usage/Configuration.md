@@ -28,6 +28,10 @@ Note: Unless otherwise specified parameters that can optionally take more than o
 - `maths` The math processor(s) to apply to the output targets (`angleoffset`,`distance`,`group`,`prefferedtarget`. Note that they are applied in order)
 - `modules` - The module path(s) to load on FVTS startup that provide extra functionality
 
+#### networktables
+
+- `teamNumber` The team number of the robot the FVTS will connect to
+
 #### imgdump
 
 - `imgDumpPath` The path to save vision images to ex: `images/dump$1/` (Note that `$1` in this will be replaced with the run id. Also note this path should be on removable media that is mounted on a pi because the sd card has limited writes)
